@@ -23,9 +23,11 @@ const navItems = [
 ];
 
 const language = otherLocaleHome(lang);
-// O rótulo do seletor é o do locale ATUAL (ex.: na página pt-BR, mostra "EN"
-// como convite para trocar; language.locale é o destino do link, não o texto).
-const languageLabel = dict.languageSwitch.label;
+// A bandeira mostrada é a do locale de DESTINO (ex.: na página pt-BR,
+// aparece a bandeira dos EUA como convite para trocar). language.locale é
+// o destino do link; usamos ele para escolher qual bandeira desenhar.
+const targetLocale = language.locale;
+const languageFlagLabel = dict.languageSwitch.flagLabel;
 const languageSwitchAria = dict.languageSwitch.switchToLabel;
 
 const currentPath = Astro.url.pathname;
@@ -65,8 +67,47 @@ function isActive(href: string): boolean {
               </a>
             ))
           }
-          <a href={language.href} class="navbar-lang-switch" title={languageSwitchAria}>
-            {languageLabel}
+          <a
+            href={language.href}
+            class="navbar-lang-switch"
+            title={languageSwitchAria}
+            aria-label={languageSwitchAria}
+          >
+            {targetLocale === 'en' ? (
+              <svg class="navbar-lang-flag" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true">
+                <rect width="24" height="16" fill="#fff" />
+                <g fill="#B22234">
+                  <rect y="0" width="24" height="1.23" />
+                  <rect y="2.46" width="24" height="1.23" />
+                  <rect y="4.92" width="24" height="1.23" />
+                  <rect y="7.38" width="24" height="1.23" />
+                  <rect y="9.85" width="24" height="1.23" />
+                  <rect y="12.31" width="24" height="1.23" />
+                  <rect y="14.77" width="24" height="1.23" />
+                </g>
+                <rect width="10" height="8.62" fill="#3C3B6E" />
+                <g fill="#fff">
+                  <circle cx="1.8" cy="1.6" r="0.5" />
+                  <circle cx="5" cy="1.6" r="0.5" />
+                  <circle cx="8.2" cy="1.6" r="0.5" />
+                  <circle cx="3.4" cy="3.3" r="0.5" />
+                  <circle cx="6.6" cy="3.3" r="0.5" />
+                  <circle cx="1.8" cy="5" r="0.5" />
+                  <circle cx="5" cy="5" r="0.5" />
+                  <circle cx="8.2" cy="5" r="0.5" />
+                  <circle cx="3.4" cy="6.7" r="0.5" />
+                  <circle cx="6.6" cy="6.7" r="0.5" />
+                </g>
+              </svg>
+            ) : (
+              <svg class="navbar-lang-flag" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true">
+                <rect width="24" height="16" fill="#009C3B" />
+                <path d="M12 1.6 22.4 8 12 14.4 1.6 8Z" fill="#FFDF00" />
+                <circle cx="12" cy="8" r="4.4" fill="#002776" />
+                <path d="M7.8 6.6a12 12 0 0 1 8.4-.3" stroke="#fff" stroke-width="0.9" fill="none" />
+              </svg>
+            )}
+            <span class="visually-hidden">{languageFlagLabel}</span>
           </a>
         </nav>
 
@@ -169,19 +210,32 @@ function isActive(href: string): boolean {
        lados iguais. */
     display: inline-flex;
     align-items: center;
-    line-height: 1;
-    font-size: 0.78rem !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.03em;
-    color: var(--color-text-faint) !important;
+    justify-content: center;
+    line-height: 0;
+    padding: 0.3rem 0.4rem !important;
     border: 1px solid var(--color-border) !important;
     border-radius: var(--radius-sm);
-    padding: 0.3rem 0.55rem !important;
+  }
+
+  .navbar-lang-flag {
+    display: block;
+    border-radius: 2px;
+    /* As bandeiras em SVG têm traço fino (1px na listra dos EUA, 0.9px no
+       losango do Brasil). Sem um contorno, elas somem contra o fundo claro
+       da navbar no tema light. */
+    outline: 1px solid rgba(0, 0, 0, 0.18);
+    outline-offset: -1px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   }
 
   .navbar-lang-switch:hover {
-    color: var(--color-accent-strong) !important;
     border-color: var(--color-accent) !important;
+    transform: translateY(-1px);
+  }
+
+  .navbar-lang-switch:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
   .navbar-tools {

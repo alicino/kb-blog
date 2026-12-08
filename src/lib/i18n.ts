@@ -110,6 +110,7 @@ interface Dictionary {
   languageSwitch: {
     label: string;
     switchToLabel: string;
+    flagLabel: string;
   };
   skipToContent: string;
 }
@@ -216,7 +217,10 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     languageSwitch: {
       label: 'EN',
-      switchToLabel: 'Read in English',
+      // Dizem o que o clique FAZ, na lingua de quem esta lendo agora:
+      // na pagina em portugues, o seletor leva para a versao em ingles.
+      switchToLabel: 'English version (United States)',
+      flagLabel: 'English version (United States)',
     },
     skipToContent: 'Pular para o conteúdo',
   },
@@ -318,7 +322,8 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     languageSwitch: {
       label: 'PT',
-      switchToLabel: 'Ler em português',
+      switchToLabel: 'Versão em Português Brasil',
+      flagLabel: 'Versão em Português Brasil',
     },
     skipToContent: 'Skip to content',
   },
