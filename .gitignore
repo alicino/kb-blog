@@ -44,3 +44,6 @@ scripts/kb-parity-validator.py
 shot*.js
 docs/plano-*.md
 scripts/dev-server-keepalive.sh
+
+# hosts extras do dev server (especifico da maquina, fora do git)
+.dev-hosts.json
