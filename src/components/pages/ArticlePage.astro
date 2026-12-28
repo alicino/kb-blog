@@ -91,6 +91,11 @@ const articlesHref = locale === 'en' ? '/en/articles' : '/artigos';
       />
 
       <header class="article-header">
+        {
+          article.data.draft && (
+            <span class="draft-badge">{dict.article.draftLabel}</span>
+          )
+        }
         <p class="eyebrow">
           <a href={categoryHref(article.data.category, locale)}>
             {categoryDisplayName(article.data.category, locale)}
@@ -181,6 +186,24 @@ const articlesHref = locale === 'en' ? '/en/articles' : '/artigos';
   .article-header {
     max-width: 90ch;
     margin: 0 auto var(--space-7);
+  }
+
+  /* Rótulo de rascunho: fundo vermelho para destacar nos dois temas. Só é
+     renderizado quando o frontmatter traz draft: true, o que na prática
+     acontece apenas em desenvolvimento (em produção o post não é publicado). */
+  .draft-badge {
+    display: inline-block;
+    margin-bottom: var(--space-3);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background: #c62828;
+    color: #ffffff;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
 
   .article-subtitle {

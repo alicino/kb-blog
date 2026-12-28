@@ -5,9 +5,31 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 import { siteConfig } from './src/site.config.ts';
 import rehypeMermaid from './plugins/rehype-mermaid.mjs';
+
+/**
+ * Hosts extras liberados no dev server, lidos de `.dev-hosts.json` na raiz.
+ *
+ * Esse arquivo fica fora do git (`.gitignore`) porque contém o endereço da
+ * intranet, que é específico da máquina. Manter a lista aqui, e não no
+ * astro.config.mjs, evita que a liberação se perca quando o arquivo de
+ * configuração é restaurado numa troca de branch.
+ *
+ * @returns {string[]}
+ */
+function devAllowedHosts() {
+  const caminho = fileURLToPath(new URL('./.dev-hosts.json', import.meta.url));
+  try {
+    const dados = JSON.parse(readFileSync(caminho, 'utf8'));
+    return Array.isArray(dados.allowedHosts) ? dados.allowedHosts : [];
+  } catch {
+    return [];
+  }
+}
 
 export default defineConfig({
   site: siteConfig.url,
@@ -24,10 +46,22 @@ export default defineConfig({
   // funciona por IP (192.168.x.x) mas falha pelo nome (.local, mDNS), que é o
   // que o navegador de outro dispositivo tende a tentar primeiro. Liberar os
   // dois evita o "servidor fora do ar" que na verdade é o dev server recusando.
+  //
+  // Os hosts extras vêm de arquivo separado (fora do git) para o endereço da
+  // intranet não depender de uma linha que se perde a cada troca de branch.
+  // Crie .dev-hosts.json na raiz com {"allowedHosts": ["meu-host.interno"]}; sem
+  // esse arquivo o dev server sobe apenas com os padrões abaixo.
   vite: {
     server: {
       host: true,
-      allowedHosts: ['localhost', '127.0.0.1', '.local', '.lan', '192.168.50.198'],
+      allowedHosts: [
+        'localhost',
+        '127.0.0.1',
+        '.local',
+        '.lan',
+        '192.168.50.198',
+        ...devAllowedHosts(),
+      ],
     },
   },
   // As URLs de categoria em inglês eram geradas a partir do nome canônico

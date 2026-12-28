@@ -61,6 +61,8 @@ interface Dictionary {
     shareNative: string;
     /** Aviso de que o post existe no outro idioma. Recebe o rótulo do idioma. */
     translationNote: (language: string) => string;
+    /** Rótulo que marca um post ainda não publicado. Só aparece em dev. */
+    draftLabel: string;
   };
   categories: {
     title: string;
@@ -168,6 +170,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       shareCopied: 'Link copiado',
       shareNative: 'Compartilhar…',
     translationNote: (language) => `Este post também está disponível em ${language}.`,
+    draftLabel: 'Rascunho',
     },
     categories: {
       title: 'Categorias',
@@ -273,6 +276,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       shareCopied: 'Link copied',
       shareNative: 'Share…',
     translationNote: (language) => `This post is also available in ${language}.`,
+    draftLabel: 'Draft',
     },
     categories: {
       title: 'Categories',
