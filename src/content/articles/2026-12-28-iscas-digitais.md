@@ -1,14 +1,14 @@
 ---
 title: "Iscas digitais: a armadilha que sabe que ninguém deveria passar por ali"
 description: "Cyber Deception, honeypots e honeytokens: como plantar recursos falsos para detectar invasão, por que falso positivo zero é possível por construção, e um laboratório no Linux com auditd, inotify e uma regra Sigma."
-publishDate: 2026-12-23
+publishDate: 2026-12-28
 author: "Alicino"
 category: "Segurança"
 tags: ["cyber deception", "honeypot", "honeytoken", "sigma", "auditd", "detecção"]
 draft: false
 ---
 
-<img src="/assets/img/2026-12-23-iscas-digitais-1.png"
+<img src="/assets/img/2026-12-28-iscas-digitais-1.png"
      alt="Ilustração de uma pasta de arquivos falsa brilhando no escuro como isca, cercada por linhas de tripwire digitais"
      style="width:80%;height:auto;display:block;margin:2rem auto" />
 

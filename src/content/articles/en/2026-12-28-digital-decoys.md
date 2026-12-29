@@ -1,14 +1,14 @@
 ---
 title: "Digital decoys: the trap that knows nobody should be walking there"
 description: "Cyber Deception, honeypots and honeytokens: how to plant fake resources to detect intrusion, why zero false positives is possible by construction, and a Linux lab with auditd, inotify and a Sigma rule."
-publishDate: 2026-12-23
+publishDate: 2026-12-28
 author: "Alicino"
 category: "Segurança"
 tags: ["cyber deception", "honeypot", "honeytoken", "sigma", "auditd", "detection"]
 draft: false
 ---
 
-<img src="/assets/img/2026-12-23-digital-decoys-1.png"
+<img src="/assets/img/2026-12-28-digital-decoys-1.png"
      alt="Illustration of a glowing fake file folder in the dark as bait, surrounded by digital tripwire lines"
      style="width:80%;height:auto;display:block;margin:2rem auto" />
 
